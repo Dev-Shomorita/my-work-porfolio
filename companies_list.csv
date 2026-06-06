@@ -1,0 +1,99 @@
+import pandas as pd
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.utils.dataframe import dataframe_to_rows
+
+# 1. GENERATE THE GERMAN DOCTORS SAMPLE DATA
+# This matches the structural output your scraping script will deliver
+sample_data = {
+    "Practice Name": [
+        "Zahnarztpraxis Dr. med. dent. Müller",
+        "Gemeinschaftspraxis Ärzte am Tor",
+        "Kinderarzt Dr. Stefan Schmidt",
+        "Zahnärzte am Carlsplatz",
+        "Praxis für Allgemeinmedizin Dr. Wagner"
+    ],
+    "Category": ["Zahnärzte", "Ärzte", "Ärzte", "Zahnärzte", "Ärzte"],
+    "Phone": [
+        "+49 30 1234567", 
+        "+49 40 7654321", 
+        "+49 89 9876543", 
+        "+49 211 456789", 
+        "+49 69 321654"
+    ],
+    "Email": [
+        "info@mueller-zahnarzt-berlin.de",
+        "kontakt@aerzte-am-tor.de",
+        "praxis@dr-schmidt-kinderarzt.de",
+        "service@zahnaerzte-carlsplatz.de",
+        "dr.wagner@allgemeinmedizin-ffm.de"
+    ],
+    "Region": ["Berlin", "Hamburg", "München", "Düsseldorf", "Frankfurt"]
+}
+
+# Convert raw data into a structured Pandas DataFrame
+df = pd.DataFrame(sample_data)
+
+# 2. CREATE A HIGH-END PROFESSIONAL EXCEL WORKBOOK
+wb = Workbook()
+ws = wb.active
+ws.title = "DE_Medical_Leads"
+
+# Ensure grid lines are visible for a structured look
+ws.views.sheetView[0].showGridLines = True
+
+# Append data rows from DataFrame to the Excel sheet
+for r in dataframe_to_rows(df, index=False, header=True):
+    ws.append(r)
+
+# 3. DEFINE HIGH-END PROFESSIONAL STYLES (Aesthetic Look)
+# Deep Navy Blue header, Crisp white text, subtle grey borders
+font_header = Font(name="Segoe UI", size=11, bold=True, color="FFFFFF")
+font_body = Font(name="Segoe UI", size=10, color="333333")
+
+fill_header = PatternFill(start_color="1B365D", end_color="1B365D", fill_type="solid")
+fill_zebra = PatternFill(start_color="F8FAFC", end_color="F8FAFC", fill_type="solid")
+
+align_center = Alignment(horizontal="center", vertical="center")
+align_left = Alignment(horizontal="left", vertical="center")
+
+thin_border_side = Side(border_style="thin", color="E2E8F0")
+border_cell = Border(left=thin_border_side, right=thin_border_side, top=thin_border_side, bottom=thin_border_side)
+
+# 4. ITERATE AND STYLE CELLS
+ws.row_dimensions[1].height = 28  # Give header breathing room
+
+for col_idx, col in enumerate(ws.columns, start=1):
+    for row_idx, cell in enumerate(col, start=1):
+        cell.border = border_cell
+        
+        # Style Header Row
+        if row_idx == 1:
+            cell.font = font_header
+            cell.fill = fill_header
+            cell.alignment = align_center
+        # Style Data Rows
+        else:
+            cell.font = font_body
+            ws.row_dimensions[row_idx].height = 20
+            
+            # Align categories and regions in the center
+            if col_idx in [2, 5]: 
+                cell.alignment = align_center
+            else:
+                cell.alignment = align_left
+                
+            # Light zebra striping for scannability on alternate rows
+            if row_idx % 2 == 0:
+                cell.fill = fill_zebra
+
+# 5. DYNAMIC COLUMN WIDTH AUTO-FIT
+for col in ws.columns:
+    max_len = max(len(str(cell.value or '')) for cell in col)
+    col_letter = col[0].column_letter
+    ws.column_dimensions[col_letter].width = max(max_len + 4, 12)
+
+# Save the polished corporate-ready file
+output_filename = "German_Medical_Leads_Sample.xlsx"
+wb.save(output_filename)
+print(f"🎉 Success! High-end professional sample saved as: {output_filename}")

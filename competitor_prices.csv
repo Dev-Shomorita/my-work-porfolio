@@ -1,0 +1,6 @@
+SKU,Product Name,Retail Price,Competitor Price,Price Variance,Stock Status,Last Checked
+TECH-APL-091,Apple MacBook Pro 14-inch,"$1,999.00","$1,949.00",-$50.00,In Stock,2026-05-31 09:42
+TECH-DEL-442,Dell XPS 13 Laptop,"$1,199.00","$1,249.00",+$50.00,Low Stock,2026-05-31 09:42
+TECH-ASU-781,ASUS ROG Zephyrus G14,"$1,599.00","$1,599.00",$0.00,In Stock,2026-05-31 09:42
+TECH-LEN-112,Lenovo ThinkPad X1 Carbon,"$1,749.00","$1,699.00",-$50.00,Out of Stock,2026-05-31 09:42
+TECH-HP-890,HP Spectre x360,"$1,349.00","$1,299.00",-$50.00,In Stock,2026-05-31 09:42
